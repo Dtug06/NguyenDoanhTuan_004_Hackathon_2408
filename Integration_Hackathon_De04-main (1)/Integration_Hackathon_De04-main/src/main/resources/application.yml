@@ -1,0 +1,47 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: Hackathon_De04
+  ai:
+    model:
+      chat: ollama
+      embedding: ollama
+
+    ollama:
+      base-url: http://localhost:11434
+
+      init:
+        pull-model-strategy: never
+      chat:
+        model: qwen3.5:4b
+        temperature: 0.3
+        num-predict: 500
+        num-ctx: 4096
+
+      embedding:
+        model: bge-m3
+        truncate: true
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1024
+        index-type: hnsw
+        distance-type: cosine_distance
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres?sslmode=require&prepareThreshold=0
+    username: postgres.zvqtjoqvasyckzlnxapz
+    password: doanhtuan70@
+  #  sql:
+  #    init:
+  #      mode: always
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
